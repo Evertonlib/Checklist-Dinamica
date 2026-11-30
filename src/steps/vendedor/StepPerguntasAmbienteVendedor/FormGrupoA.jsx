@@ -6,7 +6,6 @@ import styles from './StepPerguntasAmbienteVendedor.module.css'
 
 const NAO_SE_APLICA = 'não se aplica'
 const OPCOES_FECHAMENTO = [{ valor: 'SIM', label: 'SIM' }, { valor: 'NAO', label: 'NÃO' }]
-const OPCOES_CAIXARIA = ['MDP', 'MDF']
 const OPCOES_DOBRADICAS = ['Convencionais', 'Amortecimento']
 const OPCOES_TIPO_BALCAO = ['Convencionais', 'Editados']
 const OPCOES_SIM_NAO = ['Sim', 'Não']
@@ -112,7 +111,6 @@ export function FormGrupoA({ instanceId, erros = {}, onLimparErrosPuxadores }) {
 
       <FieldGroup titulo="Acabamento e ferragens">
         {campoFechado('fechamentoTeto', 'Haverá fechamento até o teto?', OPCOES_FECHAMENTO)}
-        {campoFechado('caixaria', 'Caixarias ou corpos', OPCOES_CAIXARIA)}
         {campoFechado('dobradicas', 'Dobradiças', OPCOES_DOBRADICAS)}
         <BlocoCorredicasVendedor resp={resp} erros={erros} onSet={set} />
         <BlocoPuxadoresVendedor

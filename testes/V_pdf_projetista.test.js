@@ -28,7 +28,7 @@ test('T-V02 — ambiente desconhecido cai no grupo A', () => {
   assert.equal(obterGrupo('ambiente_inexistente'), 'A')
 })
 
-test('T-V03 — grupo A: alturas, pergunta de balcões, fechamento, caixaria, dobradiças, corrediças e puxadores, nessa ordem', async () => {
+test('T-V03 — grupo A: alturas, pergunta de balcões, fechamento, dobradiças, corrediças e puxadores, nessa ordem', async () => {
   const captura = await pdf.projetista(montarEstadoProjetista([{ tipo: 'cozinha', grupo: 'A' }]))
   assert.deepEqual(depoisDoNome(captura, 'Cozinha / Área de Serviço'), [
     'Altura do piso — balcões',
@@ -38,8 +38,6 @@ test('T-V03 — grupo A: alturas, pergunta de balcões, fechamento, caixaria, do
     'Balcões convencionais ou editados',
     'Resposta: —',
     'Fechamento até o teto',
-    'Resposta: —',
-    'Caixarias ou corpos',
     'Resposta: —',
     'Dobradiças',
     'Resposta: —',
@@ -53,8 +51,6 @@ test('T-V03 — grupo A: alturas, pergunta de balcões, fechamento, caixaria, do
 test('T-V04 — grupo B: fechamento e puxadores por último, sem alturas', async () => {
   const captura = await pdf.projetista(montarEstadoProjetista([{ tipo: 'dormitorio_casal', grupo: 'B' }]))
   assert.deepEqual(depoisDoNome(captura, 'Dormitório Casal'), [
-    'Caixarias ou corpos',
-    'Resposta: —',
     'Dobradiças',
     'Resposta: —',
     'Corrediças',
@@ -70,8 +66,6 @@ test('T-V04 — grupo B: fechamento e puxadores por último, sem alturas', async
 test('T-V05 — grupo C: sem alturas e sem fechamento, com puxadores por último', async () => {
   const captura = await pdf.projetista(montarEstadoProjetista([{ tipo: 'home', grupo: 'C' }]))
   assert.deepEqual(depoisDoNome(captura, 'Home / Sala'), [
-    'Caixarias ou corpos',
-    'Resposta: —',
     'Dobradiças',
     'Resposta: —',
     'Corrediças',
@@ -86,7 +80,7 @@ test('T-V06 — formatação das respostas: mm, "Não se aplica", NÃO/SIM e "�
     alturaBalcao_mm: 850,
     alturaArmario_mm: 'não se aplica',
     fechamentoTeto: 'NAO',
-    caixaria: null,
+    caixaria: 'MDP', // rascunho antigo: a pergunta removida não pode aparecer
     dobradicas: 'Amortecimento',
   }
   const captura = await pdf.projetista(montarEstadoProjetista([{ tipo: 'cozinha', grupo: 'A', resp }]))
@@ -96,7 +90,6 @@ test('T-V06 — formatação das respostas: mm, "Não se aplica", NÃO/SIM e "�
     'Resposta: Não se aplica',
     'Resposta: —',
     'Resposta: NÃO',
-    'Resposta: —',
     'Resposta: Amortecimento',
     'Resposta: —',
     'Resposta: —',
@@ -317,8 +310,6 @@ test('T8 — Observações e ordem preservadas', async () => {
     'Resposta: Editados',
     '• Altura fora do padrão',
     'Fechamento até o teto',
-    'Resposta: —',
-    'Caixarias ou corpos',
     'Resposta: —',
     'Dobradiças',
     'Resposta: —',

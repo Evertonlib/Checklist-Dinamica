@@ -10,21 +10,18 @@ const BASE_A = {
   alturaBalcao_mm: 850,
   alturaArmario_mm: 'não se aplica',
   fechamentoTeto: 'NAO',
-  caixaria: 'MDP',
   dobradicas: 'Convencionais',
   corredicas: 'Ocultas',
   temPuxador: 'Não',
 }
 
 const BASE_B = {
-  caixaria: 'MDF',
   dobradicas: 'Amortecimento',
   corredicas: 'Ocultas',
   fechamentoTeto: 'SIM',
 }
 
 const BASE_C = {
-  caixaria: 'MDF',
   dobradicas: 'Amortecimento',
   corredicas: 'Ocultas',
 }
@@ -508,4 +505,19 @@ test('TC-11 — Compatibilidade de rascunho antigo sem campo corredicasExtracao 
   }
   delete rascunhoLegado.corredicasExtracao
   assert.deepEqual(validarRespostasGrupo('A', rascunhoLegado), {})
+})
+
+test('TX-01 — Sem caixaria: B e C vazios exigem somente as perguntas restantes', () => {
+  const msg = 'Responda esta pergunta ou marque "Não se aplica"'
+  assert.deepEqual(validarRespostasGrupo('B', {}), {
+    dobradicas: msg,
+    corredicas: msg,
+    fechamentoTeto: msg,
+    temPuxador: 'Responda sim ou não',
+  })
+  assert.deepEqual(validarRespostasGrupo('C', {}), {
+    dobradicas: msg,
+    corredicas: msg,
+    temPuxador: 'Responda sim ou não',
+  })
 })

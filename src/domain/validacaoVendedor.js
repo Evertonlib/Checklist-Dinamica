@@ -13,9 +13,9 @@ const CAMPOS_ALTURA = ['alturaBalcao_mm', 'alturaArmario_mm']
 const CAMPOS_SUBPERGUNTAS_BALCAO = ['balcaoAlturaForaPadrao', 'balcaoProfundidadeForaPadrao']
 
 const CAMPOS_OBRIGATORIOS_POR_GRUPO = {
-  A: ['alturaBalcao_mm', 'alturaArmario_mm', 'tipoBalcao', 'fechamentoTeto', 'caixaria', 'dobradicas', 'corredicas'],
-  B: ['caixaria', 'dobradicas', 'corredicas', 'fechamentoTeto'],
-  C: ['caixaria', 'dobradicas', 'corredicas'],
+  A: ['alturaBalcao_mm', 'alturaArmario_mm', 'tipoBalcao', 'fechamentoTeto', 'dobradicas', 'corredicas'],
+  B: ['dobradicas', 'corredicas', 'fechamentoTeto'],
+  C: ['dobradicas', 'corredicas'],
 }
 
 function respostaValida(campo, valor) {

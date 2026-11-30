@@ -7,7 +7,6 @@ export const defaultsPorGrupo = {
     balcaoAlturaForaPadrao: null, // "Sim" | "Não" | null
     balcaoProfundidadeForaPadrao: null, // "Sim" | "Não" | null
     fechamentoTeto: null,         // "SIM" | "NAO" | "não se aplica" | null
-    caixaria: null,               // "MDP" | "MDF" | "não se aplica" | null
     dobradicas: null,             // "Convencionais" | "Amortecimento" | "não se aplica" | null
     corredicas: null,             // "Ocultas" | "Hafele" | "Blum" | "não se aplica" | null
     corredicasExtracao: null,     // "Extração total" | "Tip-on" | "Extração parcial" | null
@@ -16,7 +15,6 @@ export const defaultsPorGrupo = {
     observacoes: '',              // opcional, texto livre, máx. 300 chars
   },
   B: {
-    caixaria: null,
     dobradicas: null,
     corredicas: null,
     corredicasExtracao: null,
@@ -26,7 +24,6 @@ export const defaultsPorGrupo = {
     observacoes: '',
   },
   C: {
-    caixaria: null,
     dobradicas: null,
     corredicas: null,
     corredicasExtracao: null,

@@ -5,7 +5,6 @@ import { BlocoPuxadoresVendedor } from './BlocoPuxadoresVendedor.jsx'
 import styles from './StepPerguntasAmbienteVendedor.module.css'
 
 const NAO_SE_APLICA = 'não se aplica'
-const OPCOES_CAIXARIA = ['MDP', 'MDF']
 const OPCOES_DOBRADICAS = ['Convencionais', 'Amortecimento']
 
 export function FormGrupoC({ instanceId, erros = {}, onLimparErrosPuxadores }) {
@@ -44,7 +43,6 @@ export function FormGrupoC({ instanceId, erros = {}, onLimparErrosPuxadores }) {
   return (
     <div>
       <FieldGroup titulo="Acabamento e ferragens">
-        {campoFechado('caixaria', 'Caixarias ou corpos', OPCOES_CAIXARIA)}
         {campoFechado('dobradicas', 'Dobradiças', OPCOES_DOBRADICAS)}
         <BlocoCorredicasVendedor resp={resp} erros={erros} onSet={set} />
         <BlocoPuxadoresVendedor
