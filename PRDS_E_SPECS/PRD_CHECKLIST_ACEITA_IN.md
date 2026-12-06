@@ -81,7 +81,8 @@ Nada. As 5 siglas atuais continuam aceitas.
 
 ## 7. Premissas assumidas
 
-1. **IN é a sigla oficial da loja Interlagos** e os contratos dela seguem o mesmo formato das outras lojas (sigla + números). Evidência: `Nucleo-Liberacao/biblioteca_comum/lojas.py:6` e `:15`.
+1. **IN é a sigla da loja Interlagos** e os contratos dela seguem o mesmo formato das outras lojas (sigla + números). Evidência: `Nucleo-Liberacao/biblioteca_comum/lojas.py:6` e `:15`.
+   **Contexto de negócio (informado pelo Everton em 06/12/2026):** a loja Interlagos não existe mais como loja física. De vez em quando a diretoria passa o login da loja IN para vendedores freelancers, por isso a sigla está sendo reativada. Consequência: IN passa a ser aceita como sigla de contrato, sem recriar nenhuma regra própria de loja. O guia oficial de processos (Processos-liberacao) ainda não cita a IN e está desatualizado nesse ponto; atualizá-lo fica fora deste PRD.
 2. **Os leitores Python externos já aceitam IN.** O cadastro único de lojas do Nucleo-Liberacao já tem IN, e a identificação da loja testa as siglas mais longas primeiro (`lojas.py:6`, comentário na linha 5), então `PIN9001` continua sendo Pinheiros e `IN9001` é Interlagos.
 3. **A Venda Futura também deve aceitar IN.** É efeito automático do componente compartilhado e não há motivo de negócio para bloquear Interlagos ali.
 4. A ordem das siglas na mensagem (IN por último) é só texto; não afeta a validação.
