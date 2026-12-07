@@ -1,6 +1,6 @@
 # SPEC — TV fantasma nos eletrônicos (Home/Sala/Office e Outros)
 
-**Status:** Aguardando aprovação
+**Status:** Aprovado pelo Everton e implementado em 07/12/2026
 **Data:** 2026-12-07
 **Base:** `PRDS_E_SPECS/PRD_TV_FANTASMA_ELETRONICOS.md`, aprovado em 07/12/2026 com a **opção B**. Nada de "Só A" entra aqui.
 **Card:** #133 TV_FANTASMA_ELETRONICOS (item K-01 do inventário)
@@ -195,19 +195,19 @@ Os demais casos desses cinco arquivos importam o código alterado, mas não pass
 
 ## 7. Plano de Execução
 
-- [ ] Task 1 — Rodar `npm test` antes de qualquer mudança e anotar o ponto de partida (esperado: 182 passando, 0 falhando, 0 pulados)
-- [ ] Task 2 — Escrever T-S30 a T-S35 em `testes/S_score.test.js`. Rodar o arquivo: antes da correção, T-S30 a T-S34 falham e T-S35 passa
-- [ ] Task 3 — Escrever T-C17 em `testes/C_ccs.test.js`. Antes da correção, falha
-- [ ] Task 4 — Escrever T-P38 a T-P42 em `testes/P_pdf_cliente.test.js`. Antes da correção, T-P38 a T-P41 falham e T-P42 passa
-- [ ] Task 5 — Alterar `src/domain/scoreEngine.js` (seção 2.1). Rodar os arquivos S, C e P: tudo verde
-- [ ] Task 6 — Escrever T-F18, T-F19 e T-F20 em `testes/F_validacao.test.js`. Antes da correção, T-F18 e T-F19 falham e T-F20 passa
-- [ ] Task 7 — Alterar `src/steps/StepPerguntasPorAmbiente/formUtils.js` (seção 2.2). Rodar o arquivo F: tudo verde
-- [ ] Task 8 — Rodar `npm run build`: compila sem erro
-- [ ] Task 9 — Conferência manual M1 a M7 no `npm run dev`
-- [ ] Task 10 — Atualizar `PRDS_E_SPECS/INVENTARIO_FEATURES_CHECKLIST_DINAMICA.md` (seção 3.1)
-- [ ] Task 11 — Atualizar `PRDS_E_SPECS/PRD_TESTES_REGRESSAO_CHECKLIST_DINAMICA.md` (seção 3.2)
-- [ ] Task 12 — Entregar ao Everton o aviso da seção 5 para repassar aos leitores Python e sugerir o texto de commit (sem executar)
-- [ ] Task 13 — rodar a suíte inteira (`npm test`): verde e sem teste pulado (esperado: 197 casos)
+- [x] Task 1 — Rodar `npm test` antes de qualquer mudança e anotar o ponto de partida (esperado: 182 passando, 0 falhando, 0 pulados)
+- [x] Task 2 — Escrever T-S30 a T-S35 em `testes/S_score.test.js`. Rodar o arquivo: antes da correção, T-S30 a T-S34 falham e T-S35 passa
+- [x] Task 3 — Escrever T-C17 em `testes/C_ccs.test.js`. Antes da correção, falha
+- [x] Task 4 — Escrever T-P38 a T-P42 em `testes/P_pdf_cliente.test.js`. Antes da correção, T-P38 a T-P41 falham e T-P42 passa
+- [x] Task 5 — Alterar `src/domain/scoreEngine.js` (seção 2.1). Rodar os arquivos S, C e P: tudo verde
+- [x] Task 6 — Escrever T-F18, T-F19 e T-F20 em `testes/F_validacao.test.js`. Antes da correção, T-F18 e T-F19 falham e T-F20 passa
+- [x] Task 7 — Alterar `src/steps/StepPerguntasPorAmbiente/formUtils.js` (seção 2.2). Rodar o arquivo F: tudo verde
+- [x] Task 8 — Rodar `npm run build`: compila sem erro
+- [x] Task 9 — Conferência manual M1 a M7 no `npm run dev`
+- [x] Task 10 — Atualizar `PRDS_E_SPECS/INVENTARIO_FEATURES_CHECKLIST_DINAMICA.md` (seção 3.1)
+- [x] Task 11 — Atualizar `PRDS_E_SPECS/PRD_TESTES_REGRESSAO_CHECKLIST_DINAMICA.md` (seção 3.2)
+- [x] Task 12 — Entregar ao Everton o aviso da seção 5 para repassar aos leitores Python e sugerir o texto de commit (sem executar)
+- [x] Task 13 — rodar a suíte inteira (`npm test`): verde e sem teste pulado (esperado: 197 casos)
 
 "Se um teste novo falhar porque o código faz diferente do esperado acima, não ajuste o esperado para ficar verde: registre em Desvios e pare. Se um teste existente que não está na lista de afetados falhar, corrija o código, não o teste."
 
@@ -217,3 +217,5 @@ As falhas previstas nas Tasks 2, 3, 4 e 6, **antes** da correção, são a prova
 
 ## 8. Desvios
 
+- **Task 9, M6:** o PDF "antigo" não foi gerado no site publicado. Foi gerado localmente com o código da `main` (`c628d1d`, o mesmo publicado) e importado na versão corrigida. O PDF antigo tinha "Ponto fora do painel"; o PDF novo, depois de importado, não.
+- **Task 9, forma de conferir:** M1 a M7 foram feitas pelo Claude no navegador interno do app, com dados fictícios e o PDF lido em memória, sem baixar arquivo.

@@ -63,7 +63,7 @@ Entrada em linguagem de estado; "pts" = pontos no ambiente. Varanda usa formType
 | S-09 | Tanque tradicional | cozinha/outros, `tanque = true`, `tanqueEmbutido = false`, `tanqueMoveis = true` | +2; CC tanque |
 | S-10 | Tanque embutido | `tanqueEmbutido = true` (mesmo com `tanqueMoveis = true` sobrando) | nenhum gatilho de tanque |
 | S-11 | TV dormitório | `tv = true`, `tvPontoFinal = false` | `TV_PONTO` +2; CC TV |
-| S-12 | TV Home/Outros | `eletronicosList` contém `{tipo: 'TV'}`, `tvPontoFinal = false` | `TV_PONTO` +2; CC TV |
+| S-12 | TV Home/Outros | `eletronicos = true`, `eletronicosList` contém `{tipo: 'TV'}`, `tvPontoFinal = false` (só com eletrônicos Sim) | `TV_PONTO` +2; CC TV |
 | S-13 | DIV-07 | S-11/S-12 em ambiente que também está em G4 | `TV_PONTO` vale **0 pts**, CC continua. Só para aquele ambiente |
 | S-14 | Eletros indefinidos | **só formType cozinha**, `eletrosDefined = false` | +1; CC eletros. Em Outros: nada |
 | S-15 | Eletrônicos indefinidos | **só formType home**, `eletronicos = false` | +1; CC eletrônicos. Em Outros: nada |
@@ -107,7 +107,7 @@ Entrada em linguagem de estado; "pts" = pontos no ambiente. Varanda usa formType
 | F-05 | Depurador embutido | sem modelo ou sem link | "Obrigatório para Depurador Embutido" |
 | F-06 | Subtipo | tipo com subtipos e subtipo vazio | "Obrigatório" |
 | F-07 | Outros (eletro) | sem descrição | "Descreva qual eletro é" |
-| F-08 | TV | Home/Outros com TV sem `tvPontoFinal` ou sem polegadas; dormitório com TV sem polegadas | erro no campo |
+| F-08 | TV | Home/Outros, só com eletrônicos Sim, com TV sem `tvPontoFinal` ou sem polegadas; dormitório com TV sem polegadas | erro no campo |
 | F-09 | Cama/cuba | dormitório sem cama; "outro" sem medidas; banheiro sem cuba | erro no campo |
 | F-10 | `limitarCm` | `"1385.57"` / `"12a,3"` | `"138,5"` / `"12,3"` |
 
@@ -156,13 +156,13 @@ Regras do Projetista que só existem em `.jsx` (lista N): obrigatoriedade por gr
 
 ## 6. Comportamentos em aberto (candidatos à lista K — não viram teste)
 
-**Atualização 19/10/2026:** K-02 (#131), K-03 (#132) e K-04 (#135) foram corrigidos no commit `1a6022d`, sem desvio dos cards. O comportamento corrigido passa a ser regra viva (P-03, P-04 e P-12 valem como corrigidos; D-04 e D-05 resolvidos). As linhas de `pdf.js` a partir da 240 andaram +2 (ex.: `pdf.js:513` → `515`). **K-01 (#133) continua aberto.**
+**Atualização 19/10/2026:** K-02 (#131), K-03 (#132) e K-04 (#135) foram corrigidos no commit `1a6022d`, sem desvio dos cards. O comportamento corrigido passa a ser regra viva (P-03, P-04 e P-12 valem como corrigidos; D-04 e D-05 resolvidos). As linhas de `pdf.js` a partir da 240 andaram +2 (ex.: `pdf.js:513` → `515`). **K-01 (#133) corrigido** (opção B: score e validação ignoram a lista quando eletrônicos não é Sim).
 
 Decisão do Everton em 19/10/2026: **K-01, K-02 e K-03 são bugs.** Não viram teste neste ciclo (o teste seguiria o comportamento errado). Cards: K-01 → #133 TV_FANTASMA_ELETRONICOS (Backlog, ciclo SDD, porque muda score/CC); K-02 → #131 e K-03 → #132 (Pronto para o Loop, só PDF). A correção de cada um chega com o teste junto. O K-04 não foi perguntado; a decisão fica para o PRD.
 
 | ID | Situação | Efeito medido | Fonte |
 |---|---|---|---|
-| K-01 | Home ou Outros: cliente marca eletrônicos "Sim", adiciona TV, ponto "Não" e depois troca eletrônicos para "Não". A lista não é limpa | **Confirmado rodando o score real:** o ambiente recebe `TV_PONTO` (+2) e o CC "deslocar os pontos para o painel de TV", além do CC de eletrônicos indefinidos. O PDF não mostra a pergunta da TV (exige eletrônicos "Sim"), mas o resumo mostra "Ponto fora do painel" | nenhum `simNao` passa `onFalse` (`FormHomeSalaOffice.jsx:64`, `FormOutros.jsx:396`) |
+| K-01 | Home ou Outros: cliente marca eletrônicos "Sim", adiciona TV, ponto "Não" e depois troca eletrônicos para "Não". A lista não é limpa | **Corrigido (#133).** Protegido por T-S30 a T-S34, T-C17, T-F18, T-F19 e T-P38 a T-P41. Como era antes, confirmado rodando o score real: o ambiente recebe `TV_PONTO` (+2) e o CC "deslocar os pontos para o painel de TV", além do CC de eletrônicos indefinidos. O PDF não mostra a pergunta da TV (exige eletrônicos "Sim"), mas o resumo mostra "Ponto fora do painel" | `scoreEngine.js:84-92`, `formUtils.js:167-172` |
 | K-02 | = D-04 (CC de TV em Outros fora da checklist completa) | CC impresso só no resumo, sem o texto completo | `pdf.js:513` |
 | K-03 | = D-05 (dormitório com só rodapé existente) | aviso some do resumo | `pdf.js:240-243` |
 | K-04 | Ambiente removido (quantidade reduzida) continua nas listas globais G1-G5 | sem efeito no score/PDF (ambos percorrem só os ambientes atuais). Se o ambiente for adicionado de novo, volta já marcado (chip aparece ativo). Uma entrada de rebaixo com `cm` vazio de ambiente removido trava o G5 sem campo visível para preencher | `FormProvider.jsx:113-118` não limpa `global` |
@@ -179,7 +179,7 @@ Decisão do Everton em 19/10/2026: **K-01, K-02 e K-03 são bugs.** Não viram t
 | #121 BIBLIOTECA_COMUM | unificar siglas de contrato (começa pelo Assistente de Email) | se chegar aqui, a regex `IT|SM|TA|PIN|STA` (hoje em dois `.jsx`) |
 | #131 (Loop) | Outros imprime a pergunta do ponto da TV com CC | P-12 passa a valer também para Outros |
 | #132 (Loop) | "Roupeiro sobre rodapé" entra no resumo mesmo sozinho | P-03/P-04 |
-| #133 TV_FANTASMA_ELETRONICOS (SDD) | eletrônicos "Não" deixa de contar TV da lista | S-12 e F-08 em Home/Outros |
+| #133 TV_FANTASMA_ELETRONICOS (feito) | eletrônicos "Não" deixa de contar TV da lista | S-12 e F-08 em Home/Outros |
 
 ---
 

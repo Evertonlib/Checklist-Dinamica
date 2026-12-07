@@ -166,7 +166,7 @@ export function validarFormularioAmbiente(formType, resp) {
 
   if (['home', 'outros'].includes(formType)) {
     const hasTv = (resp.eletronicosList || []).some((e) => e.tipo === 'TV')
-    if (hasTv) {
+    if (resp.eletronicos === true && hasTv) {
       if (resp.tvPontoFinal === null) erros.tvPontoFinal = 'Selecione uma opção'
     }
   }

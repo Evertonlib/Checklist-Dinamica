@@ -325,3 +325,56 @@ test('T-S29 — sem ambientes: global BAIXO 0, sem gatilhos', () => {
   assert.deepEqual(s.scorePorAmbiente, {})
   assert.deepEqual(s.gatilhosAtivados, [])
 })
+
+// ---------- TV fantasma (#133): a lista de eletrônicos só vale com "Sim" ----------
+
+const TV_FANTASMA = { eletronicos: false, eletronicosList: [tv55()], tvPontoFinal: false }
+const SEM_OUTROS_GATILHOS = { rodape: true, cortineiro: false }
+
+test('T-S30 — Sala com TV fantasma: só o ponto de eletrônicos indefinidos', () => {
+  const s = score([{ tipo: 'home', resp: { ...TV_FANTASMA, ...SEM_OUTROS_GATILHOS } }])
+  assert.deepEqual(s.scorePorAmbiente['home-0'], amb(1, false, 'BAIXO', ['ELETRONICOS_NAODEF_home-0']))
+})
+
+test('T-S31 — Outros com TV fantasma: nenhum gatilho', () => {
+  const resp = { ...TV_FANTASMA, ...SEM_OUTROS_GATILHOS, granito: false, tanque: false, eletrosDefined: false }
+  const s = score([{ tipo: 'outros', resp }])
+  assert.deepEqual(s.scorePorAmbiente['outros-0'], amb(0, false, 'BAIXO', []))
+  assert.deepEqual(s.gatilhosAtivados, [])
+})
+
+test('T-S32 — Office com TV fantasma: 3 pontos dos outros gatilhos, BAIXO no ambiente e no global', () => {
+  const resp = { ...TV_FANTASMA, rodape: false, cortineiro: true, cortieneiroInstalado: false }
+  const s = score([{ tipo: 'office', resp }])
+  assert.deepEqual(
+    s.scorePorAmbiente['office-0'],
+    amb(3, false, 'BAIXO', [
+      'ELETRONICOS_NAODEF_office-0',
+      'RODAPE_AUSENTE_office-0',
+      'CORTINEIRO_NAOINSTALADO_office-0',
+    ])
+  )
+  assert.deepEqual(s.scoreGlobal, { pontos: 3, isAlto: false, classificacao: 'BAIXO' })
+})
+
+test('T-S33 — Sala com TV fantasma e pontos pendentes: nenhum gatilho de TV', () => {
+  const s = score([{ tipo: 'home', resp: { ...TV_FANTASMA, ...SEM_OUTROS_GATILHOS } }], {
+    g3_ambientesPendentes: ['home-0'],
+  })
+  assert.deepEqual(
+    s.scorePorAmbiente['home-0'],
+    amb(3, false, 'BAIXO', ['PONTOS_INDEFINIDOS_home-0', 'ELETRONICOS_NAODEF_home-0'])
+  )
+})
+
+test('T-S34 — eletrônicos sem resposta com TV na lista: nada pontua em Sala e Outros', () => {
+  for (const tipo of ['home', 'outros']) {
+    const s = score([{ tipo, resp: { ...TV_FANTASMA, eletronicos: null } }])
+    assert.deepEqual(s.scorePorAmbiente[`${tipo}-0`], amb(0, false, 'BAIXO', []), tipo)
+  }
+})
+
+test('T-S35 — Dormitório com "Terá TV" Não e ponto da TV sobrando: nada pontua', () => {
+  const s = score([{ tipo: 'dormitorio_casal', resp: { tv: false, tvPontoFinal: false } }])
+  assert.deepEqual(s.scorePorAmbiente['dormitorio_casal-0'], amb(0, false, 'BAIXO', []))
+})
