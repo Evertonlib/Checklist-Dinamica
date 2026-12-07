@@ -104,6 +104,10 @@ Nada. As 5 siglas atuais continuam aceitas.
 
 ## 9. Critérios de aceitação
 
+**Decisões do Everton (07/12/2026):** a atualização da linha de documentação (seção 4, item 3) está aceita; não entra teste automático novo, a conferência é manual; o comportamento de espaços continua fora do escopo.
+
+**Quem confere:** Claude, usando o Claude em Chrome (o navegador do Everton), depois da implementação. Os cenários C-21 e C-22 são comandos de terminal e rodam fora do navegador.
+
 Conferência manual no `npm run dev`. Em cada cenário, "aceito" significa que, com os demais campos obrigatórios preenchidos, o botão Avançar leva para a próxima etapa sem mensagem no campo do contrato; "recusado" significa que aparece a mensagem de erro do contrato e a tela não avança.
 
 ### Tela do Cliente (`/identificacao`)
