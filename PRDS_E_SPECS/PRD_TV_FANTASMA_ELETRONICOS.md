@@ -1,6 +1,6 @@
 # PRD — TV fantasma nos eletrônicos (Home/Sala/Office e Outros)
 
-**Status:** Aguardando aprovação (contém **uma decisão em aberto** para o Everton, seção 5)
+**Status:** Aprovado pelo Everton em 07/12/2026, com a **opção B** (seção 5). Tudo o que estiver marcado "Só A" ou "Se a opção for A" não se aplica
 **Data:** 2026-12-05
 **Projeto:** Checklist Dinâmica — By Arabi Planejados
 **Origem:** card Trello "Fix: TV_FANTASMA_ELETRONICOS" (#133), item K-01 de `PRDS_E_SPECS/INVENTARIO_FEATURES_CHECKLIST_DINAMICA.md`, confirmado como bug pelo Everton em 19/10/2026.
@@ -97,7 +97,7 @@ Calcula score e CCs na hora (`StepRevisao.jsx:23-24`) e mostra a CC completa da 
 
 ---
 
-## 5. DECISÃO EM ABERTO — para o Everton escolher
+## 5. DECISÃO TOMADA — opção B (Everton, 07/12/2026)
 
 Há duas formas de corrigir. As duas resolvem o caso de quem preenche **daqui para frente** na tela. A diferença está no que acontece com o dado e com os PDFs e rascunhos que já existem.
 
@@ -316,4 +316,4 @@ Coluna "Opção": **Ambas** = vale para A e B; **Só B** / **Só A** = só para 
 
 ---
 
-**Fim do PRD. Aguardando a decisão A ou B e a aprovação do Everton antes do Spec.**
+**Fim do PRD. Aprovado com a opção B em 07/12/2026.**
