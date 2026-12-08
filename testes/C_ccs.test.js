@@ -187,3 +187,18 @@ test('T-C15 — escopo de cada CC é o instanceId do seu ambiente; nenhum "Globa
 test('T-C16 — estado limpo: lista de CCs vazia', () => {
   assert.deepEqual(ccs([{ tipo: 'cozinha' }, { tipo: 'dormitorio_casal' }]), [])
 })
+
+test('T-C17 — TV fantasma (#133): Sala só com a CC de eletrônicos indefinidos; Outros sem CC', () => {
+  const fantasma = {
+    eletronicos: false,
+    eletronicosList: [tv55()],
+    tvPontoFinal: false,
+    rodape: true,
+    cortineiro: false,
+  }
+  const sala = ccs([{ tipo: 'home', resp: fantasma }])
+  assert.equal(sala.length, 1)
+  conferir(sala[0], { nivel: 'BAIXO', escopo: 'home-0', texto: CC_ELETRONICOS })
+  const resp = { ...fantasma, granito: false, tanque: false, eletrosDefined: false }
+  assert.deepEqual(ccs([{ tipo: 'outros', resp }]), [])
+})

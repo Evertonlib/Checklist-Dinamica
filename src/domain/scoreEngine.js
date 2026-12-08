@@ -81,10 +81,10 @@ export function calcularScore(state) {
         gatilhosAmbiente.push({ id: `TV_PONTO_${instanceId}`, nivel: 'Médio', pontos: pontosTv })
       }
     }
-    // TV ponto → Home, Outros (baseado em eletronicosList)
+    // TV ponto → Home, Outros (a eletronicosList só vale com eletrônicos "Sim")
     if (['home', 'outros'].includes(formType)) {
       const hasTv = (resp.eletronicosList || []).some((e) => e.tipo === 'TV')
-      if (hasTv && resp.tvPontoFinal === false) {
+      if (resp.eletronicos === true && hasTv && resp.tvPontoFinal === false) {
         gatilhosAtivados.push(`TV_PONTO_${instanceId}`)
         const pontosTv = div07Ativo ? 0 : 2
         gatilhosAmbiente.push({ id: `TV_PONTO_${instanceId}`, nivel: 'Médio', pontos: pontosTv })

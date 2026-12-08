@@ -632,3 +632,90 @@ test('T-P37 — rodapé existente sozinho entra no resumo (H-24, K-03 corrigido)
   sequencia(dormitorio, ['RISCO BAIXO (0 pts)'])
   sequencia(dormitorio, [P_RODAPE, 'Resposta: Sim', A_RODAPE])
 })
+
+// ---------- TV fantasma (#133): a lista de eletrônicos só vale com "Sim" ----------
+
+const TV_FANTASMA = {
+  eletronicos: false,
+  eletronicosList: [tv55()],
+  tvPontoFinal: false,
+  rodape: true,
+  cortineiro: false,
+}
+
+// "Ponto fora do painel" sai dentro de célula de tabela: conferir textos soltos e células
+function semPontoForaDoPainel(captura) {
+  ausencia(captura, { contem: 'Ponto fora do painel' })
+  const celulas = captura.tabelas.flatMap((t) => t.corpo.flat())
+  assert.equal(celulas.some((c) => String(c).includes('Ponto fora do painel')), false)
+}
+
+test('T-P38 — Sala com TV fantasma: resumo, pontos e CC só de eletrônicos indefinidos', async () => {
+  const { captura, secoes } = await gerar([{ tipo: 'home', resp: TV_FANTASMA }])
+  sequencia(captura, [
+    { tabela: { cabecalho: CAB_RESUMO, corpo: [['Home / Sala', 'Eletrônicos indefinidos', 'BAIXO']] } },
+  ])
+  sequencia(secoes['home-0'], ['RISCO BAIXO (1 pts)'])
+  sequencia(secoes['home-0'], [P_ELETRONICOS, 'Resposta: Não', T_ELETRONICOS])
+  semPontoForaDoPainel(captura)
+  ausencia(captura, { contem: 'PAINEL DE TV' })
+  ausencia(captura, { igual: P_PONTO_TV })
+  ausencia(captura, { igual: 'Eletrônicos' })
+  assert.equal(tabelasCom(captura, 'Tipo').length, 0)
+})
+
+test('T-P39 — só Outros com TV fantasma: Resumo Executivo sem tabela', async () => {
+  const resp = { ...TV_FANTASMA, granito: false, tanque: false, eletrosDefined: false }
+  const { captura, secoes } = await gerar([{ tipo: 'outros', resp }])
+  sequencia(captura, ['Resumo Executivo', 'Checklist Completa'])
+  assert.equal(captura.tabelas.length, 0)
+  sequencia(secoes['outros-0'], ['RISCO BAIXO (0 pts)'])
+  semPontoForaDoPainel(captura)
+})
+
+test('T-P40 — Office com TV fantasma: capa e ambiente em RISCO BAIXO', async () => {
+  const resp = { ...TV_FANTASMA, rodape: false, cortineiro: true, cortieneiroInstalado: false }
+  const { captura, secoes } = await gerar([{ tipo: 'office', resp }])
+  sequencia(captura, ['Classificação de risco global:', 'RISCO BAIXO'])
+  sequencia(secoes['office-0'], ['RISCO BAIXO (3 pts)'])
+  semPontoForaDoPainel(captura)
+})
+
+test('T-P41 — Sala com TV fantasma e pontos pendentes: resumo sem item de TV', async () => {
+  const { captura, secoes } = await gerar([{ tipo: 'home', resp: TV_FANTASMA }], {
+    g3_ambientesPendentes: ['home-0'],
+  })
+  sequencia(captura, [
+    {
+      tabela: {
+        cabecalho: CAB_RESUMO,
+        corpo: [['Home / Sala', 'Pontos pendentes — Eletrônicos indefinidos', 'BAIXO']],
+      },
+    },
+  ])
+  sequencia(secoes['home-0'], ['RISCO BAIXO (3 pts)'])
+  ausencia(captura, { contem: 'PAINEL DE TV' })
+  semPontoForaDoPainel(captura)
+})
+
+test('T-P42 — TV fantasma: os dados escondidos do PDF seguem no formato V1, sem apagar a lista', async () => {
+  const { captura } = await gerar([{ tipo: 'home', resp: TV_FANTASMA }])
+  const valor = captura.propriedades.keywords
+  assert.ok(valor.startsWith('V1:'))
+  const dados = JSON.parse(Buffer.from(valor.slice(3), 'base64').toString('utf8'))
+  assert.deepEqual(Object.keys(dados).sort(), [
+    'ambientesSelecionados',
+    'global',
+    'identificacao',
+    'respostasPorAmbiente',
+  ])
+  const sala = dados.respostasPorAmbiente['home-0']
+  assert.equal(sala.eletronicos, false)
+  assert.equal(sala.tvPontoFinal, false)
+  assert.equal(sala.eletronicosList.length, 1)
+  const { tipo, polegadas, largura_cm, altura_cm, profundidade_cm } = sala.eletronicosList[0]
+  assert.deepEqual(
+    { tipo, polegadas, largura_cm, altura_cm, profundidade_cm },
+    { tipo: 'TV', polegadas: '55', largura_cm: '120', altura_cm: '70', profundidade_cm: '8' }
+  )
+})

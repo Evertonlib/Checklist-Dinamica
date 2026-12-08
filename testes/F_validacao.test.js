@@ -3,7 +3,7 @@ import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
 import { validarFormularioAmbiente, limitarCm, limitarCmRebaixo } from '../src/steps/StepPerguntasPorAmbiente/formUtils.js'
 import { defaultsPorFormType } from '../src/domain/schema.js'
-import { eletro, eletronico, MEDIDAS } from './auxiliares/construtores.js'
+import { eletro, eletronico, tv55, MEDIDAS } from './auxiliares/construtores.js'
 
 after(() => assertSemRede())
 
@@ -175,4 +175,26 @@ test('T-F17 — limitarCmRebaixo: até 2 inteiros e 1 decimal (máx. 99 cm)', ()
   assert.equal(limitarCmRebaixo('123,4'), '12,4')
   assert.equal(limitarCmRebaixo(null), '')
   assert.equal(limitarCm('123'), '123')
+})
+
+// ---------- TV fantasma (#133): a lista de eletrônicos só vale com "Sim" ----------
+
+const SALA_OK = { rodape: true, cortineiro: false }
+const OUTROS_OK = { ...SALA_OK, granito: false, tanque: false, eletrosDefined: false }
+
+test('T-F18 — eletrônicos "Não" com TV na lista: o ponto da TV não é exigido', () => {
+  const fantasma = { eletronicos: false, eletronicosList: [tv55()], tvPontoFinal: null }
+  assert.deepEqual(validar('home', { ...SALA_OK, ...fantasma }), {})
+  assert.deepEqual(validar('outros', { ...OUTROS_OK, ...fantasma }), {})
+})
+
+test('T-F19 — eletrônicos sem resposta com TV na lista: só a pergunta de eletrônicos dá erro', () => {
+  const campos = { ...SALA_OK, eletronicos: null, eletronicosList: [tv55()], tvPontoFinal: null }
+  assert.deepEqual(validar('home', campos), { eletronicos: SELECIONE })
+})
+
+test('T-F20 — eletrodomésticos "Não" com item sem medidas sobrando: nenhum erro', () => {
+  const residuo = { eletrosDefined: false, eletros: [eletro('Cooktop')] }
+  assert.deepEqual(validar('cozinha', { granito: false, tanque: false, ...residuo }), {})
+  assert.deepEqual(validar('outros', { ...OUTROS_OK, eletronicos: false, ...residuo }), {})
 })

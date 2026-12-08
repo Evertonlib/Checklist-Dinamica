@@ -55,7 +55,7 @@ Motivo: esses pontos decidem sozinhos o que chega impresso no documento que o cl
 1. **Ferramenta:** executor de testes nativo do Node (`node --test`, módulos `node:test` e `node:assert`). Nenhuma dependência de teste nova (o esbuild é declarado só para empacotar o PDF, decisão 7). É **exceção consciente** à regra global "só pytest": o código é JavaScript e pytest chamando Node seria dois idiomas.
 2. **PDF testado com a função real**, empacotada para Node com o esbuild, declarado em `devDependencies` (decisão 7). Este PRD define **o que** conferir; o **como** capturar (intermediário que grava as chamadas de texto, tabela, link e `save`, sem ler PDF) fica para o Spec. Exigências já fixadas: nada é gravado fora de pasta temporária e nenhum PDF é baixado no repo.
 3. **Revestimento (S-03, H-02):** ambiente MÉDIO +4 com CC de nível ALTO é **intencional** (Everton, 19/10/2026). Vira teste assim.
-4. **K-01 é bug confirmado e não vira teste** (card #133, ainda aberto; a correção chega com o próprio teste). **K-02, K-03 e K-04 foram corrigidos em `1a6022d`** (cards #131, #132, #135). K-02 e K-03 passam a ser **regra viva e entram na suíte** no comportamento corrigido (T-P27, T-P37); K-04 foi corrigido no reducer (`.jsx`) e segue sem teste (lista N).
+4. **K-01 foi corrigido no card #133 e entrou na suíte com a correção.** **K-02, K-03 e K-04 foram corrigidos em `1a6022d`** (cards #131, #132, #135). K-02 e K-03 passam a ser **regra viva e entram na suíte** no comportamento corrigido (T-P27, T-P37); K-04 foi corrigido no reducer (`.jsx`) e segue sem teste (lista N).
 5. **Regras que só existem dentro de `.jsx`** (reducers não exportados, validações de tela) ficam na **lista N**, sem refatorar.
 6. Comando: script `npm test` em `package.json` chamando `node --test`. Mudança em `package.json` só para isso e para declarar o esbuild (decisão 7).
 7. **esbuild declarado** (Everton, 19/10/2026): entra em `devDependencies` com a versão exata já instalada (`0.21.5`), como exceção à regra de zero dependências, para a suíte não depender de uma dependência transitiva do Vite (resolve o R-1).
@@ -71,7 +71,7 @@ Motivo: esses pontos decidem sozinhos o que chega impresso no documento que o cl
 3. **Texto completo dos CCs.** O texto completo é conferido **só no grupo C**, porque ali o texto jurídico assinado é o próprio objeto da regra (13 textos: 11 CCs e 2 avisos). Nos demais grupos (S, P) basta o código, o nível, a pontuação e, no PDF, um trecho de identificação do CC. Justificativa: conferir tudo em todo lugar multiplicaria o custo de manutenção sem proteger mais; conferir só trecho nos CCs seria deixar passar justamente o incidente H-11 (acentuação). Cada texto é transcrito do código **uma única vez** pelo Spec, com conferência mecânica de transcrição na tarefa (fora da suíte); depois disso o teste passa a ser a fonte da regra. Mudar a redação de um CC exige atualizar o teste com registro no Spec do card que mudou.
 4. **Comportamento aberto (possível bug)** não vira teste: vai para a lista K.
 5. **Regra que não dá para testar sem refatorar:** lista N.
-6. **Entradas escolhidas para sobreviver aos cards planejados.** Ex.: os casos de TV de Home/Outros usam "eletrônicos = Sim" com TV na lista (o card #133 só muda o caso "Não"); os casos de TV não usam "eletrônicos = Não" com TV residual (K-01 aberto). Os cards #131 e #132 já foram corrigidos em `1a6022d`, então não há mais cuidado especial com Outros nem com rodapé existente.
+6. **Entradas escolhidas para sobreviver aos cards planejados.** Ex.: os casos de TV de Home/Outros usam "eletrônicos = Sim" com TV na lista (o card #133 só muda o caso "Não"); o caso "eletrônicos = Não" com TV residual é coberto pelos casos do #133 (K-01 corrigido). Os cards #131 e #132 já foram corrigidos em `1a6022d`, então não há mais cuidado especial com Outros nem com rodapé existente.
 7. **Renomear função interna** = corrigir o import do teste na mesma tarefa. O valor esperado só muda com registro no Spec do card que mudou a regra.
 8. **Dados 100% fictícios, série reservada:** contratos `TA9xxx` / `SM9xxx`, nomes claramente falsos (ex.: "CLIENTE FICTICIO TESTE"), links em domínio `.invalid`. Nenhum dado real, nenhum `localStorage` salvo, nenhum PDF de cliente.
 9. **Relógio controlado.** A data do nome do arquivo e da capa depende da hora da máquina. O teste fixa a data (sem alterar produção); mecanismo no Spec. A data fixa deve ser meio-dia no horário local, para não virar o dia por fuso. Dois valores: 19/10/2026 e 05/03/2026 (confere o zero à esquerda).
@@ -103,7 +103,7 @@ Legenda: **Sim** / **Não** / **Ind.** (indireto: o erro deixa passar uma respos
 | S-09 tanque tradicional | Sim | Sim | Sim | — | T-S11, T-C08 |
 | S-10 tanque embutido | Sim | Sim | Sim | — | T-S12, T-C08 |
 | S-11 TV dormitório | Sim | Sim | Sim | — | T-S13, T-C09 |
-| S-12 TV Home/Outros | Sim | Sim | Sim | #133 (caso "eletrônicos Não" será acrescentado pelo card) | T-S14, T-S15, T-C09 |
+| S-12 TV Home/Outros | Sim | Sim | Sim | só com eletrônicos Sim (#133) | T-S14, T-S15, T-S30 a T-S34, T-C09, T-C17 |
 | S-13 DIV-07 por ambiente | Sim | Sim | Sim | — | T-S16, T-C09 |
 | S-14 eletros indefinidos (só cozinha) | Sim | Sim | Sim | — | T-S17, T-S19, T-C10 |
 | S-15 eletrônicos indefinidos (só home) | Sim | Sim | Sim | — | T-S18, T-S19, T-C11 |
@@ -148,7 +148,7 @@ Legenda: **Sim** / **Não** / **Ind.** (indireto: o erro deixa passar uma respos
 | F-05 depurador embutido | Sim | Ind. | Sim | — | T-F10 |
 | F-06 subtipo | Sim | Ind. | Sim | — | T-F11 |
 | F-07 Outros (eletro) | Sim | Ind. | Sim | — | T-F12 |
-| F-08 TV | Sim | Ind. | Sim | #133 (parte Home/Outros; entradas já usam "eletrônicos Sim") | T-F13, T-F14 |
+| F-08 TV | Sim | Ind. | Sim | Home/Outros só com eletrônicos Sim (#133) | T-F13, T-F14, T-F18, T-F19 |
 | F-09 cama e cuba | Sim | Ind. | Sim | — | T-F15 |
 | F-10 `limitarCm` | Sim | Sim (formata a medida que vai ao PDF) | Sim | — | T-F16 |
 | C-01 `formatarNomeAmbiente` | Sim | Sim (nome em todo o PDF) | Sim | — | T-A01, T-A02 |
@@ -161,7 +161,7 @@ Legenda: **Sim** / **Não** / **Ind.** (indireto: o erro deixa passar uma respos
 | V-08 observações | Sim | Sim | Sim | — | T-V10 |
 | `buscarCep`, ramo "CEP inválido" (`cep.js:8`) | Sim | **Não**: só afeta o preenchimento automático; o PDF imprime o que foi digitado | Sim (não usa rede) | — | **Não entra.** Falha na 2 e testá-lo exigiria um `fetch` falso que falhe se for chamado, para valer 1 caso. Fica de fora por decisão do Everton (Everton, 19/10/2026) |
 | Reducers de `FormProvider*.jsx`, validações de identificação e do Projetista em `.jsx`, limpeza de Sim/Não nos blocos | Sim | Sim | **Não** (dentro de componente, não exportado) | #99 e #121 podem exportar/unificar | **Lista N** |
-| K-01 | Sim | Sim | — | #133 (aberto) | **Lista K** (sem teste) |
+| K-01 | Sim | Sim | — | corrigido em #133 | **Entra**: T-S30 a T-S34, T-C17, T-F18, T-F19, T-P38 a T-P41 |
 | K-02, K-03 | Sim | Sim | Sim | corrigidos em #131/#132, `1a6022d` | **Entram**: T-P27 e T-P37 |
 | K-04 | Sim | Não (sem efeito no PDF) | Não (reducer em `.jsx`) | corrigido em #135, `1a6022d` | **Lista N** |
 
@@ -302,7 +302,7 @@ Todos com a identificação fictícia e relógio fixo em 19/10/2026, salvo indic
 | T-P22 | P-10 | eletros: um "Outros" com descrição "Adega" e sem modelo, sem link, medidas "60", "85", "138,5"; um Lava-roupa "Abertura Frontal" com modelo "MOD-9001" e link | Tipo "Outros — Adega" · Modelo "—" · "60" · "85" · "138,5" · Link "—"; Tipo "Lava-roupa — Abertura Frontal" · "MOD-9001" · … · Link "Ver link"; cabeçalho exato; subtítulo "Eletrodomésticos" |
 | T-P23 | P-10 | Cozinha com `eletrosDefined` falso e lista residual preenchida | pergunta "Não" + CC de eletros indefinidos; **sem** subtítulo "Eletrodomésticos" e sem tabela |
 | T-P24 | P-11, H-14 | Home, `eletronicos` verdadeiro: TV 55" modelo "TV-9001" com link; Home Theater sem modelo | Tipo `TV — 55"` · Modelo "TV-9001" · Link "Ver link"; Tipo "Home Theater" · Modelo "—"; polegadas só na TV; subtítulo "Eletrônicos" |
-| T-P25 | P-11 | Home com `eletronicos` falso e lista residual **sem TV** (um Videogame) | pergunta "Não" + CC de eletrônicos indefinidos; sem subtítulo "Eletrônicos" e sem tabela (a lista residual com TV é o K-01 e não entra) |
+| T-P25 | P-11 | Home com `eletronicos` falso e lista residual **sem TV** (um Videogame) | pergunta "Não" + CC de eletrônicos indefinidos; sem subtítulo "Eletrônicos" e sem tabela (a lista residual com TV é coberta por T-P38 e T-P39) |
 | T-P26 | P-12, H-15, H-16 | Home, `eletronicos` verdadeiro, lista com TV, ponto "Não" | pergunta "Possui ou pretende adquirir eletrônicos…?" Sim; depois "O ponto elétrico da TV já está na posição final?" "Resposta: Não" com o CC de TV abaixo; depois a tabela; a pergunta "Terá TV neste ambiente?" **não** aparece |
 | T-P27 | P-12, H-15, K-02 | (a) Outros com `eletronicos` verdadeiro, lista com TV, ponto "Não"; (b) Outros com `eletronicos` verdadeiro e lista sem TV (um Videogame); (c) Home com lista sem TV | (a) "O ponto elétrico da TV já está na posição final?" "Resposta: Não" com o CC de TV abaixo (`pdf.js:515`, condição sem restrição a Home, dentro do bloco `pdf.js:507`); (b) e (c) pergunta do ponto da TV **ausente**; em Home e Outros "Terá TV neste ambiente?" ausente |
 | T-P28 | P-13, H-13 | Dorm.: TV Sim, ponto "Não", polegadas "50", modelo, largura, altura, profundidade e link preenchidos | em ordem: "Terá TV neste ambiente?" Sim; ponto "Não" + CC; "Polegadas" 50; "Modelo"; "Largura (cm)"; "Altura (cm)"; "Profundidade (cm)"; "Link" com "Ver link" (nunca a URL crua); um link gravado com a URL de entrada |
@@ -366,11 +366,11 @@ As regras do Projetista que só existem em `.jsx` (obrigatoriedade por grupo, al
 
 ## 9. Lista K — comportamento aberto (não vira teste)
 
-Só o **K-01** continua aberto. K-02, K-03 e K-04 ficam na tabela como registro do que foi corrigido.
+Nenhum item aberto. K-01 a K-04 ficam na tabela como registro do que foi corrigido.
 
 | ID | Situação | Decisão |
 |---|---|---|
-| K-01 | Home/Outros: eletrônicos "Sim", TV adicionada, ponto "Não", depois eletrônicos "Não": a lista não é limpa e o score ainda conta a TV (`FormHomeSalaOffice.jsx:64`, `FormOutros.jsx:396`) | **Bug confirmado, aberto → card #133** (Backlog, ciclo SDD). O teste chega com a correção. Nenhum caso deste ciclo usa lista com TV e `eletronicos` falso (ver T-P25) |
+| K-01 | Home/Outros: eletrônicos "Sim", TV adicionada, ponto "Não", depois eletrônicos "Não": a lista não é limpa e o score ainda conta a TV (`FormHomeSalaOffice.jsx:64`, `FormOutros.jsx:396`) | **Corrigido (card #133).** Agora é regra viva: a lista só vale com eletrônicos Sim. |
 | K-02 | Outros com TV: CC só no resumo, sem a pergunta do ponto na checklist (`pdf.js:513` em `60152e9`) | **Corrigido em `1a6022d` (card #131).** Agora é regra viva, testada em T-P27 (`pdf.js:515`) |
 | K-03 | Dormitório só com rodapé existente: o aviso sumia do resumo (`pdf.js:240-243` em `60152e9`) | **Corrigido em `1a6022d` (card #132).** Agora é regra viva, testada em T-P37 (`pdf.js:240-245`) |
 | K-04 | Ambiente removido continuava nas listas globais G1-G5 e podia travar o avanço do G5 com `cm` vazio | **Corrigido em `1a6022d` (card #135)**: o reducer tira as instâncias removidas de G1-G5 (`FormProvider.jsx:113-133`). Sem teste neste ciclo: a correção mora no reducer (`.jsx`, lista N). Nenhum caso depende de ambiente removido |
@@ -382,7 +382,7 @@ Só o **K-01** continua aberto. K-02, K-03 e K-04 ficam na tabela como registro 
 | Criação de instâncias, remoção de contrato, `normalizarEstadoSalvo`, descarte de rascunho antigo (`g2_temReforma`) | reducers e provider em `FormProvider.jsx` / `FormProviderVendedor.jsx` (`FormProvider.jsx:297-299`) e limpeza do `global` ao reduzir ambientes (`FormProvider.jsx:113-133`, corrigida em `1a6022d`, #135) | O card #99 deve exportar `normalizarEstadoSalvo`; vira testável então |
 | Validação de identificação: regex de contrato, telefone, CEP, UF | `StepIdentificacao.jsx`, `StepIdentificacaoVendedor.jsx` | O card #121 pode unificar as siglas de contrato |
 | Validação do Projetista: obrigatoriedade por grupo, altura > 0, primeiro contrato não removível | `StepPerguntasAmbienteVendedor.jsx:23-27` e `StepIdentificacaoVendedor.jsx` | — |
-| Limpeza de respostas ao trocar Sim/Não nos blocos G1-G5 e formulários | handlers dos `Form*.jsx` e `Bloco*.jsx` | Origem do K-01; a correção do #133 traz o teste dela |
+| Limpeza de respostas ao trocar Sim/Não nos blocos G1-G5 e formulários | handlers dos `Form*.jsx` e `Bloco*.jsx` | Origem do K-01, corrigido no cálculo (#133); nenhuma limpeza de tela foi criada |
 | Validação "pode avançar" do G1-G5 (inclui `cm` obrigatório) | `StepPerguntasGlobais.jsx:33-37` | ligada ao K-04 (corrigido em #135) |
 | Consertos só de tela (seção 8.3 do inventário): máscara de telefone, G3 sem ambientes do G2, CC visível no G3, nome do ambiente Outros, botão "Já rebaixado", "Iniciar novo preenchimento" | componentes `.jsx` | `d87f38e` tem a função `limitarCm` coberta por T-F16 |
 
@@ -393,7 +393,7 @@ Só o **K-01** continua aberto. K-02, K-03 e K-04 ficam na tabela como registro 
 | #131 (feito, `1a6022d`) | Outros imprime a pergunta do ponto da TV com CC | Já refletido: T-P27 afirma a pergunta e o CC em Outros |
 | #132 (feito, `1a6022d`) | "Roupeiro sobre rodapé" entra no resumo mesmo sozinho | Já refletido: T-P37; T-P06, T-P07 e T-P08 seguem válidos |
 | #135 (feito, `1a6022d`) | ambiente removido sai das listas G1-G5 (K-04), corrigido no reducer | Nenhum efeito nos casos (nenhum usa ambiente removido). Item da lista N; sem teste |
-| #133 (SDD, único aberto) | eletrônicos "Não" deixa de contar TV da lista | T-S14, T-S15, T-F13, T-P26, T-P27 usam "eletrônicos Sim" e seguem válidos. O card acrescenta o caso "eletrônicos Não com TV residual" (K-01) |
+| #133 (feito) | eletrônicos "Não" deixa de contar TV da lista | Já refletido: casos do card; T-S14, T-S15, T-F13, T-P26 e T-P27 seguem válidos |
 | #99 | `gerarPdf` grava respostas nas propriedades do PDF; `normalizarEstadoSalvo` provavelmente exportada | O texto impresso "não deve mudar": os casos P devem continuar verdes sem alteração. O embrulho sobre o `jsPDF` real aceita chamadas novas sem mudar. O card acrescenta testes do que for novo |
 | #117 | nova rota e novo PDF `Checklist_Futura_*` | Nenhum efeito; testes do novo PDF só depois de implementado |
 | #114 | só CSS | Nenhum |
