@@ -1,6 +1,6 @@
 # PRD — Aceitar contratos da loja Interlagos (IN)
 
-**Status:** Aguardando aprovação
+**Status:** Aprovado pelo Everton em 08/12/2026, já com o teste automático
 **Data:** 2026-12-05
 **Origem:** card Trello "CHECKLIST_ACEITA_IN"
 **Autor:** Claude (gerado após pesquisa da base de código)
@@ -13,7 +13,7 @@ Hoje um vendedor freelancer da loja Interlagos não consegue preencher o checkli
 
 A meta é que contratos começando com **IN** (Interlagos) passem a ser aceitos nas telas de identificação, e que a mensagem de erro do campo passe a citar as 6 lojas. Nada mais muda.
 
-É um ajuste pequeno: duas regras de validação e duas mensagens, em dois arquivos.
+É um ajuste pequeno. Como essa validação **bloqueia contrato**, ela ganha teste automático; para isso, a regra e a mensagem saem das duas telas e passam a existir uma vez só, em `src/domain/contrato.js`.
 
 ---
 
@@ -26,7 +26,7 @@ A lista de siglas aceitas existe em **dois lugares** do `src/`, sempre no mesmo 
 
 **Atenção — a tela do Cliente é usada em dois fluxos.** O mesmo componente `StepIdentificacao` aparece em `src/App.jsx:165` (rota `/identificacao`, fluxo do Cliente) e em `src/App.jsx:187` (rota `/futura/identificacao`, **Venda Futura**, acessada por Projetista → Venda futura). O card fala só em Cliente e Projetista, mas a Venda Futura **passa a aceitar IN automaticamente**, porque é o mesmo arquivo. Isso é desejado (um contrato de Interlagos também pode ser venda futura) e ganha critério de aceite próprio na seção 9.
 
-**Padrão seguido:** as duas telas continuam com sua própria cópia da regra, como já é hoje (o `SPEC_CHECKLIST_VENDEDOR.md:323` já registrou essa duplicação de propósito). Não vale a pena extrair uma lista compartilhada para uma sigla nova: o trade-off é manter duas linhas iguais em troca de não mexer na estrutura dos arquivos. A unificação das siglas entre repositórios está prevista no card #121 BIBLIOTECA_COMUM (`PRDS_E_SPECS/INVENTARIO_FEATURES_CHECKLIST_DINAMICA.md:179`) e fica para ele.
+**Padrão seguido:** a regra e a mensagem passam para `src/domain/contrato.js`, e as duas telas usam esse arquivo (o CLAUDE.md do projeto manda deixar regra de negócio em `src/domain/`). Isso substitui a duplicação registrada de propósito em `SPEC_CHECKLIST_VENDEDOR.md:323`. O trade-off é mexer um pouco mais nas duas telas em troca de a regra poder ser testada e de a lista de lojas existir uma vez só neste repositório. A unificação das siglas entre repositórios está prevista no card #121 BIBLIOTECA_COMUM (`PRDS_E_SPECS/INVENTARIO_FEATURES_CHECKLIST_DINAMICA.md:179`) e fica para ele.
 
 ---
 
@@ -56,6 +56,19 @@ A lista de siglas aceitas existe em **dois lugares** do `src/`, sempre no mesmo 
 1. Nas duas telas de identificação, a sigla **IN** passa a fazer parte das siglas aceitas no número do contrato.
 2. Nas duas telas, a mensagem de erro do contrato passa a citar as 6 lojas. Texto proposto (igual nas duas telas): "O contrato deve começar com IT, SM, TA, PIN, STA ou IN seguido dos números".
 3. Atualização de uma linha de documentação: `especificacao-checklist-dinamica.md:28` cita as siglas das lojas ("IT, SM, TA, PIN, STA") e passa a citar também IN, para o documento não ficar desatualizado.
+4. Arquivo novo `src/domain/contrato.js`, com a regra do contrato e a mensagem de erro, usado pelas duas telas. O comportamento é o de hoje, mais a sigla IN.
+5. Teste novo `testes/D_contrato.test.js`, com os casos abaixo.
+
+| Caso | Entrada | Esperado |
+|---|---|---|
+| T-D01 | `IT9001`, `SM9001`, `TA9001`, `PIN9001`, `STA9001`, `IN9001` | todos aceitos |
+| T-D02 | `IN9001` com espaços no começo e no fim | aceito, como hoje |
+| T-D03 | vazio, `IN`, `XX9001`, `IN90A1`, `XIN9001`, `9001`, `IN 9001` | todos recusados |
+| T-D04 | mensagem de erro | "O contrato deve começar com IT, SM, TA, PIN, STA ou IN seguido dos números" |
+
+**O teste não cobre** se cada tela usa a regra e mostra a mensagem no campo certo; isso fica com a conferência de tela da seção 9.
+
+**Ordem na implementação:** primeiro mover a regra ainda sem IN e confirmar que as 5 lojas atuais passam (prova de que nada mudou); só então acrescentar IN. Antes de começar, atualizar a branch com a `main`, que já tem a correção do card #133.
 
 ---
 
@@ -67,7 +80,7 @@ Nada. As 5 siglas atuais continuam aceitas.
 
 ## 6. O que não será tocado
 
-- Score de risco e tudo em `src/domain/`.
+- Score de risco e as regras que já existem em `src/domain/`. O card pedia para não mexer ali: entra só um arquivo novo, e nenhuma regra existente muda.
 - Geração e nome dos três PDFs (`pdf.js`, `pdfFutura.js`, `pdfVendedor.js`).
 - Formato V1 dos dados escondidos no PDF (`importacaoPdf.js`).
 - Demais campos das telas de identificação (nome, telefone, CEP, endereço, UF, botões de adicionar/remover contrato).
@@ -75,7 +88,7 @@ Nada. As 5 siglas atuais continuam aceitas.
 - A conversão para maiúscula já existente.
 - O comportamento atual de espaços: a validação ignora espaços no começo e no fim, mas o valor guardado continua como foi digitado (comportamento atual, fora do escopo).
 - Testes existentes em `testes/` e o `replay_jules/`.
-- Nenhuma dependência nova; nenhum arquivo novo em `src/`.
+- Nenhuma dependência nova; em `src/`, o único arquivo novo é `src/domain/contrato.js`.
 
 ---
 
@@ -95,7 +108,7 @@ Nada. As 5 siglas atuais continuam aceitas.
 |---|---|---|
 | Alterar só uma das duas telas e esquecer a outra | Interlagos continua barrado no Cliente ou no Projetista | critérios de aceite cobrem as 3 telas (Cliente, Projetista, Venda Futura) |
 | Confundir IN com PIN (IN está "dentro" de PIN) | `PIN9001` deixar de ser aceito ou ser tratado como IN | a regra exige que a sigla esteja no começo do texto; critério C-07 confere que `PIN9001` continua aceito |
-| Nenhum teste automático cobre a validação do contrato | regressão não é pega pelo `npm test` | conferência manual nas 3 telas (seção 9). Os testes automáticos rodam sem as telas (`node --test` não lê arquivos `.jsx`); criar teste exigiria tirar a regra das telas para um arquivo separado, o que este PRD evita por ser um ajuste pequeno |
+| Mover a regra mudar o comportamento sem querer | contrato de loja atual passa a ser barrado | a regra é movida antes de incluir IN, com o teste das 5 lojas atuais passando (T-D01 a T-D03), e depois há a conferência nas 3 telas |
 | Mensagem de erro com textos diferentes nas duas telas | inconsistência visual | mesmo texto nas duas (seção 4, item 2) |
 
 **Testes existentes afetados: nenhum.** Verificado: `testes/F_validacao.test.js` testa só a validação dos formulários de ambiente (`formUtils.js`) e `testes/V_validacao_projetista.test.js` testa só `validacaoVendedor.js` — nenhum dos dois toca o contrato. Nenhum arquivo de `testes/` importa as telas de identificação. Os contratos fixos usados nos testes (`TA9001` em `testes/auxiliares/construtores.js:20` e `:88`, `SM9002`, `IT9001`) servem para nome e capa dos PDFs e não passam pela validação; continuam válidos.
@@ -104,11 +117,13 @@ Nada. As 5 siglas atuais continuam aceitas.
 
 ## 9. Critérios de aceitação
 
-**Decisões do Everton (07/12/2026):** a atualização da linha de documentação (seção 4, item 3) está aceita; não entra teste automático novo, a conferência é manual; o comportamento de espaços continua fora do escopo.
+**Decisões do Everton (07/12/2026):** a atualização da linha de documentação (seção 4, item 3) está aceita; o comportamento de espaços continua fora do escopo.
 
-**Quem confere:** Claude, usando o Claude em Chrome (o navegador do Everton), depois da implementação. Os cenários C-21 e C-22 são comandos de terminal e rodam fora do navegador.
+**Decisões do Everton (08/12/2026), que substituem as de 07/12 sobre teste e conferência:** entra teste automático (seção 4, item 5); a conferência de tela é feita como no card #133.
 
-Conferência manual no `npm run dev`. Em cada cenário, "aceito" significa que, com os demais campos obrigatórios preenchidos, o botão Avançar leva para a próxima etapa sem mensagem no campo do contrato; "recusado" significa que aparece a mensagem de erro do contrato e a tela não avança.
+**Quem confere:** Claude, no navegador interno do app, rodando o projeto no computador do Everton, com dados fictícios e sem baixar arquivo. Os cenários C-21 e C-22 são comandos de terminal e rodam fora do navegador.
+
+Conferência de tela no `npm run dev`. Em cada cenário, "aceito" significa que, com os demais campos obrigatórios preenchidos, o botão Avançar leva para a próxima etapa sem mensagem no campo do contrato; "recusado" significa que aparece a mensagem de erro do contrato e a tela não avança.
 
 ### Tela do Cliente (`/identificacao`)
 
@@ -141,6 +156,6 @@ Conferência manual no `npm run dev`. Em cada cenário, "aceito" significa que, 
 
 ### Regressão geral
 
-- **C-21 — suíte automática.** Entrada: `npm test`. Resultado: todos os testes passam, sem nenhum alterado.
+- **C-21 — suíte automática.** Entrada: `npm test`. Resultado: todos os testes passam, os existentes sem alteração e os novos T-D01 a T-D04, nenhum pulado.
 - **C-22 — build.** Entrada: `npm run build`. Resultado: compila sem erro.
 - **C-23 — demais campos inalterados.** Entrada: deixar nome, CEP, UF ou telefone inválidos na tela do Cliente. Resultado: as mesmas mensagens de hoje ("Campo obrigatório", "CEP inválido", "UF deve ter exatamente 2 caracteres", "Telefone incompleto").
