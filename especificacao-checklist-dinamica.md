@@ -25,7 +25,7 @@ Sistema web de coleta guiada de informações técnicas para liberação de proj
 ### Etapa 1 — Identificação
 
 - Nome completo
-- Número do contrato — placeholder com siglas das lojas: `IT, SM, TA, PIN, STA` (ex.: IT01234)
+- Número do contrato — placeholder com siglas das lojas: `IT, SM, TA, PIN, STA, IN` (ex.: IT01234)
 - CEP — autofill via API ViaCEP (pública, sem backend, funciona no GitHub Pages)
 - Endereço + complemento
 - Telefone/celular

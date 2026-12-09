@@ -5,8 +5,7 @@ import { FieldGroup } from '../../../components/FieldGroup/FieldGroup.jsx'
 import { BottomBar } from '../../../components/BottomBar/BottomBar.jsx'
 import { scrollToFirstError } from '../../../utils/scrollUtils.js'
 import styles from './StepIdentificacaoVendedor.module.css'
-
-const REGEX_CONTRATO = /^(IT|SM|TA|PIN|STA)\d+$/
+import { obterErroContrato } from '../../../domain/contrato.js'
 
 function obterErrosIdentificacao(identificacao) {
   const erros = {}
@@ -14,9 +13,8 @@ function obterErrosIdentificacao(identificacao) {
   if (!identificacao.nome.trim()) erros.nome = 'Campo obrigatório'
 
   identificacao.contratos.forEach((contrato, index) => {
-    if (!REGEX_CONTRATO.test(contrato.trim())) {
-      erros[`contrato_${index}`] = 'O contrato deve começar com IT, SM, TA, PIN ou STA seguido dos números'
-    }
+    const erroContrato = obterErroContrato(contrato)
+    if (erroContrato) erros[`contrato_${index}`] = erroContrato
   })
 
   return erros

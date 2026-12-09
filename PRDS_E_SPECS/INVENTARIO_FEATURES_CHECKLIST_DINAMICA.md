@@ -176,7 +176,7 @@ Decisão do Everton em 19/10/2026: **K-01, K-02 e K-03 são bugs.** Não viram t
 | #117 CHECKLIST_VENDA_FUTURA | nova rota e novo PDF `Checklist_Futura_*` | nenhuma regra viva muda; testes do novo PDF só depois de implementado |
 | #99 IMPORTACAO_PDF_CLIENTE | `gerarPdf` grava as respostas nas propriedades do PDF; `normalizarEstadoSalvo` provavelmente passa a ser exportada | P-01 a P-16 não devem mudar ("conteúdo impresso não muda"); a função exportada vira testável |
 | #114 LAYOUT_DESIGN_SYSTEM | só CSS | nenhuma |
-| #121 BIBLIOTECA_COMUM | unificar siglas de contrato (começa pelo Assistente de Email) | se chegar aqui, a regex `IT|SM|TA|PIN|STA` (hoje em dois `.jsx`) |
+| #121 BIBLIOTECA_COMUM | unificar siglas de contrato (começa pelo Assistente de Email) | se chegar aqui, a regra de `src/domain/contrato.js` |
 | #131 (Loop) | Outros imprime a pergunta do ponto da TV com CC | P-12 passa a valer também para Outros |
 | #132 (Loop) | "Roupeiro sobre rodapé" entra no resumo mesmo sozinho | P-03/P-04 |
 | #133 TV_FANTASMA_ELETRONICOS (feito) | eletrônicos "Não" deixa de contar TV da lista | S-12 e F-08 em Home/Outros |

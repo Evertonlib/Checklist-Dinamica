@@ -1,6 +1,6 @@
 # SPEC — Aceitar contratos da loja Interlagos (IN)
 
-**Status:** Aguardando aprovação do Everton
+**Status:** Aprovado pelo Everton em 08/12/2026 (revisão no PR 2 do GitHub)
 **Data:** 2026-12-08
 **Base:** `PRDS_E_SPECS/PRD_CHECKLIST_ACEITA_IN.md`, aprovado em 08/12/2026
 **Card:** CHECKLIST_ACEITA_IN
@@ -146,19 +146,19 @@ C-21 (`npm test`) e C-22 (`npm run build`) são a última task do plano.
 
 ## 5. Plano de Execução
 
-- [ ] Task 1 — Rodar `npm test` antes de qualquer mudança (esperado: 197 passando, 0 falhando, 0 pulados)
-- [ ] Task 2 — Criar `src/domain/contrato.js` **ainda sem IN** e com a mensagem atual (seção 2.1)
-- [ ] Task 3 — Criar `testes/D_contrato.test.js` na versão "antes de IN" (seção 4.1) e rodar: T-D01 a T-D03 passam
-- [ ] Task 4 — Fazer a tela do Cliente usar `contrato.js` (seção 2.2)
-- [ ] Task 5 — Fazer a tela do Projetista usar `contrato.js` (seção 2.3); rodar `npm test` (esperado: 200 passando) e `npm run build`
-- [ ] Task 6 — Completar o teste com `IN9001` e T-D04. Rodar o arquivo: T-D01, T-D02 e T-D04 falham, T-D03 passa
-- [ ] Task 7 — Acrescentar IN à regra e à mensagem em `contrato.js`. Rodar o arquivo: os quatro passam
-- [ ] Task 8 — Atualizar `especificacao-checklist-dinamica.md:28` (seção 2.4) e, em `INVENTARIO_FEATURES_CHECKLIST_DINAMICA.md:179`, trocar o trecho sobre a expressão "hoje em dois `.jsx`" por "a regra de `src/domain/contrato.js`"
-- [ ] Task 9 — Conferência de tela do Cliente: C-01 a C-10 e C-23
-- [ ] Task 10 — Conferência de tela do Projetista: C-11 a C-17
-- [ ] Task 11 — Conferência de tela da Venda Futura: C-18 a C-20
-- [ ] Task 12 — Perguntar ao Everton se o `CLAUDE.md` deve citar `contrato.js` (sem editar antes da resposta) e sugerir o texto de commit (sem executar)
-- [ ] Task 13 — rodar a suíte inteira (`npm test`): verde e sem teste pulado (esperado: 201); rodar `npm run build`: compila sem erro
+- [x] Task 1 — Rodar `npm test` antes de qualquer mudança (esperado: 197 passando, 0 falhando, 0 pulados)
+- [x] Task 2 — Criar `src/domain/contrato.js` **ainda sem IN** e com a mensagem atual (seção 2.1)
+- [x] Task 3 — Criar `testes/D_contrato.test.js` na versão "antes de IN" (seção 4.1) e rodar: T-D01 a T-D03 passam
+- [x] Task 4 — Fazer a tela do Cliente usar `contrato.js` (seção 2.2)
+- [x] Task 5 — Fazer a tela do Projetista usar `contrato.js` (seção 2.3); rodar `npm test` (esperado: 200 passando) e `npm run build`
+- [x] Task 6 — Completar o teste com `IN9001` e T-D04. Rodar o arquivo: T-D01, T-D02 e T-D04 falham, T-D03 passa
+- [x] Task 7 — Acrescentar IN à regra e à mensagem em `contrato.js`. Rodar o arquivo: os quatro passam
+- [x] Task 8 — Atualizar `especificacao-checklist-dinamica.md:28` (seção 2.4) e, em `INVENTARIO_FEATURES_CHECKLIST_DINAMICA.md:179`, trocar o trecho sobre a expressão "hoje em dois `.jsx`" por "a regra de `src/domain/contrato.js`"
+- [x] Task 9 — Conferência de tela do Cliente: C-01 a C-10 e C-23
+- [x] Task 10 — Conferência de tela do Projetista: C-11 a C-17
+- [x] Task 11 — Conferência de tela da Venda Futura: C-18 a C-20
+- [x] Task 12 — Perguntar ao Everton se o `CLAUDE.md` deve citar `contrato.js` (sem editar antes da resposta) e sugerir o texto de commit (sem executar)
+- [x] Task 13 — rodar a suíte inteira (`npm test`): verde e sem teste pulado (esperado: 201); rodar `npm run build`: compila sem erro
 
 "Se um teste novo falhar porque o código faz diferente do esperado acima, não ajuste o esperado para ficar verde: registre em Desvios e pare. Se um teste existente que não está na lista de afetados falhar, corrija o código, não o teste."
 
@@ -168,3 +168,4 @@ As falhas previstas na Task 6 são a prova de que o teste pega a falta de IN e n
 
 ## 6. Desvios
 
+Nenhum desvio. Conferência de tela feita em 08/12/2026 no navegador interno: C-01 a C-20 e C-23 conforme o esperado.

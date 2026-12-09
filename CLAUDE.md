@@ -55,7 +55,7 @@ Toda a lógica de negócio vive aqui, desacoplada da UI:
 - `scoreEngine.js` — calcula score global e por ambiente a partir do estado completo.
 - `ccBuilder.js` — monta os Clientes Cientes / avisos a partir das respostas.
 - `schema.js` / `schemaVendedor.js` — estado inicial e defaults por tipo de ambiente (`formType`) / grupo.
-- `ambientes.js` — catálogo de ambientes e `formatarNomeAmbiente`.
+- `ambientes.js` — catálogo de ambientes e `formatarNomeAmbiente`; `contrato.js` — siglas de loja e validação do número de contrato (Cliente, Projetista e Venda Futura).
 - `checklistTextos.js`, `gruposPerguntasVendedor.js` — textos e agrupamentos; `validacaoVendedor.js` — validação do Projetista; `respostaBalcaoVendedor.js` — balcões (PDF/Revisão); `puxadoresVendedor.js` — catálogo, cores e formatação de puxadores (PDF/Revisão); `corredicasVendedor.js` — catálogo, extração e formatação de corrediças (PDF/Revisão).
 
 Ao mudar comportamento de score, CC ou perguntas, editar o `domain/` — não espalhar regra pelos componentes de step.

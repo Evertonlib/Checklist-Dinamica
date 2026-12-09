@@ -6,8 +6,7 @@ import { FieldGroup } from '../../components/FieldGroup/FieldGroup.jsx'
 import { BottomBar } from '../../components/BottomBar/BottomBar.jsx'
 import styles from './StepIdentificacao.module.css'
 import { scrollToFirstError } from '../../utils/scrollUtils.js'
-
-const REGEX_CONTRATO = /^(IT|SM|TA|PIN|STA)\d+$/
+import { obterErroContrato } from '../../domain/contrato.js'
 
 function mascararTelefone(valor) {
   const digitos = valor.replace(/\D/g, '').slice(0, 11)
@@ -31,9 +30,8 @@ function obterErrosIdentificacao(identificacao) {
   const erros = {}
 
   if (!identificacao.nome.trim()) erros.nome = 'Campo obrigatório'
-  if (!REGEX_CONTRATO.test(identificacao.contrato.trim())) {
-    erros.contrato = 'O contrato deve começar com IT, SM, TA, PIN ou STA seguido dos números'
-  }
+  const erroContrato = obterErroContrato(identificacao.contrato)
+  if (erroContrato) erros.contrato = erroContrato
   if (identificacao.cep.replace(/\D/g, '').length !== 8) erros.cep = 'CEP inválido'
   if (!identificacao.logradouro.trim()) erros.logradouro = 'Campo obrigatório'
   if (!identificacao.numero.trim()) erros.numero = 'Campo obrigatório'
